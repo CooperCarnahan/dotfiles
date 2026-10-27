@@ -1,0 +1,15 @@
+theme = "tokyonight"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[keys.normal]
+C-p = "file_picker"
+Y = ["extend_to_line_bounds", "yank"]
+G = "goto_file_end"
+
+[keys.insert]
+C-p = "file_picker"
+j = { k = "normal_mode" }
