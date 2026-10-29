@@ -1,0 +1,17 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Pi rewrites this file (deviceId, changelog version, per-model settings).
+  Chezmoi owns only the keys below; everything else floats. Provider/model
+  keys (defaultProvider, enabledModels, thinking levels, compaction) are
+  deliberately absent: they depend on which accounts and endpoints a machine
+  has. `packages` comes from .chezmoidata/pi.toml and is replaced wholesale.
+*/ -}}
+{{- includeTemplate "modify-json-merge" (dict
+      "stdin" .chezmoi.stdin
+      "desired" (dict
+        "hideThinkingBlock" true
+        "packages" .pi.packages
+        "powerline" "nerd"
+        "theme" "tokyonight"
+      | toJson)
+    ) -}}

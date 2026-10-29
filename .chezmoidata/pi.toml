@@ -1,0 +1,14 @@
+# pi (https://pi.dev) packages. Consumed by dot_pi/agent/modify_settings.json
+# (written into settings.json `packages`). No install script: pi installs
+# missing packages itself on first start.
+#
+# This list is authoritative: the modify template REPLACES settings.json
+# `packages`, so a package added live with `pi install` is dropped on the next
+# `chezmoi apply`. Add packages here instead.
+[pi]
+packages = [
+  "npm:pi-powerline-footer",
+  "npm:@juanibiapina/pi-tokyonight",
+  "git:github.com/DietrichGebert/ponytail",
+  "npm:pi-subagents",
+]
