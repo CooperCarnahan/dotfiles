@@ -80,7 +80,7 @@
     }
   ],
   "workspaces": {
-    "enabled": true,
+    "enabled": false,
     "strategy": "manual",
     "max_workspaces": 9,
     "group_size": 3,
@@ -89,14 +89,7 @@
       "samsung display corp.|0x41b3|0x0000ff01",
       "aoc|u2790b|0x0001947d"
     ],
-    "rules": [
-      {
-        "workspace": "1",
-        "output_key": "aoc|u2790b|0x0001947d",
-        "output_name": "DP-8",
-        "persistent": true
-      }
-    ]
+    "rules": []
   },
   "exec": ""
 }

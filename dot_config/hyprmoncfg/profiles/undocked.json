@@ -36,7 +36,8 @@
     "group_size": 3,
     "monitor_order": [
       "samsung display corp.|0x41b3|0x0000ff01"
-    ]
+    ],
+    "rules": []
   },
   "exec": ""
 }
