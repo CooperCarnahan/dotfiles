@@ -80,7 +80,7 @@
     }
   ],
   "workspaces": {
-    "enabled": true,
+    "enabled": false,
     "strategy": "manual",
     "max_workspaces": 9,
     "group_size": 3,
@@ -89,20 +89,7 @@
       "hp inc.|hp z27k g3|cn4322194x",
       "hp inc.|hp z27k g3|cn432218ry"
     ],
-    "rules": [
-      {
-        "workspace": "1",
-        "output_key": "hp inc.|hp z27k g3|cn432218ry",
-        "output_name": "DP-10",
-        "persistent": true
-      },
-      {
-        "workspace": "2",
-        "output_key": "hp inc.|hp z27k g3|cn4322194x",
-        "output_name": "DP-9",
-        "persistent": true
-      }
-    ]
+    "rules": []
   },
   "exec": ""
 }
