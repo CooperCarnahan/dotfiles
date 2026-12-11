@@ -18,7 +18,7 @@ jobs:
       # Every hook in .pre-commit-config.yaml against every tracked file, with
       # the diff printed when a fixer (whitespace, taplo-format, ...) would
       # change something. Hook environments are cached between runs.
-      - uses: j178/prek-action@v3
+      - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
 
   render:
     name: render (every platform)
