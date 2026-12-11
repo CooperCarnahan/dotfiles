@@ -13,6 +13,9 @@ on:
         default: all
         options: [all, debian, arch]
 
+permissions:
+  contents: read
+
 jobs:
   full:
     runs-on: ubuntu-latest
@@ -25,7 +28,7 @@ jobs:
       # The full tier's mise install hits GitHub API rate limits unauthenticated.
       MISE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: github.event_name == 'schedule' || inputs.distro == 'all' || inputs.distro == matrix.distro
 
       - name: Ensure podman
