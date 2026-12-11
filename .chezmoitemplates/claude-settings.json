@@ -97,7 +97,8 @@
     "enabled": {{ if eq .chezmoi.os "windows" }}false{{ else }}true{{ end }},
     "filesystem": {
       "allowWrite": [
-        "{{ .chezmoi.homeDir }}/.cache/prek"
+        "{{ .chezmoi.homeDir }}/.cache/prek",
+        "~/.cache/mise"
       ],
       "denyRead": [
         "~/.ssh",
