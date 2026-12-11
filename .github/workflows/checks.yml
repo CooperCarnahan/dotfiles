@@ -20,3 +20,18 @@ jobs:
       # change something. Hook environments are cached between runs.
       - uses: j178/prek-action@v3
 
+  render:
+    name: render (every platform)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install chezmoi
+        run: |
+          sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      # The smoke and full tiers only boot Debian and Arch. This renders what
+      # macOS, Windows and Omarchy would get too, and parses the output (pwsh
+      # ships on the runner image, so the Windows scripts are parsed as well).
+      - name: Render every template for every platform
+        run: tests/render/render_matrix.py

@@ -263,10 +263,18 @@ tests/podman/run.sh                     # smoke tier: template render + apply as
 tests/podman/run.sh --tier full debian  # full tier: the real fresh-system bootstrap
 ```
 
-CI runs the smoke tier on every push/PR and the full tier weekly.
+CI runs the smoke tier on every push/PR and the full tier weekly. Every push/PR also runs the
+prek hooks below and the render check:
 
-Template logic can also be checked against a synthetic OS context without a container, which
-is the only way to cover Omarchy, macOS and Windows:
+```sh
+tests/render/render_matrix.py           # render + parse every template for every platform (~2 s)
+```
+
+It fakes each platform (Omarchy, Arch, Debian, Ubuntu, macOS, Windows) with `--override-data`,
+renders every template that platform would deploy, and parses the result as TOML, JSON, shell,
+PowerShell (when `pwsh` is installed) or nushell (when `nu` is). One template's logic can also
+be checked against a synthetic OS context by hand, which is the only other way to cover
+Omarchy, macOS and Windows:
 
 ```sh
 chezmoi execute-template --source . \
