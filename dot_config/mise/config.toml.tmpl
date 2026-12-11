@@ -10,6 +10,7 @@
 {{-   $deb = contains "debian" .chezmoi.osRelease.idLike -}}
 {{- end -}}
 {{- $darwin := eq .chezmoi.os "darwin" -}}
+{{- $omarchy := eq (includeTemplate "is-omarchy" .) "true" -}}
 [settings]
 experimental = true
 
@@ -78,16 +79,34 @@ FZF_DEFAULT_OPTS = "-m --height 50% --border"
 # ~/.nu-handoff runs before any `mise activate` could shorten that path.
 "aqua:nushell/nushell" = "latest"
 {{- end }}
+# mise on every OS: not in Arch's official repos, or mise's copy is the one
+# other things depend on. mise's rust is rustup, which can add cross targets
+# that Arch's rust package cannot; Arch ships helix as `helix` only, and `hx`
+# is the name in use (television's git-repos trigger included). npm: tools
+# install through mise's own installer and run on whichever node is on PATH.
+carapace = "latest"
+helix = "latest"
+"npm:context-mode" = "latest"
+pitchfork = { version = "latest", lazy = true }
+# Registry shorthand resolves to the same github:rtk-ai/rtk. Eager: a Claude
+# Code hook rewrites every Bash call through it.
+rtk = "latest"
+rust = { version = "latest", lazy = true }
+topgrade = { version = "latest", lazy = true }
+witr = { version = "latest", lazy = true }
+{{- if not (or $arch $darwin) }}
+# Arch and Homebrew ship these current, so there they are pacman:/brew: entries
+# in [bootstrap.packages] instead -- a mise copy would only shadow the system
+# one and add a second updater. Everywhere else (Ubuntu's apt above all) mise is
+# what keeps them fresh.
 "aqua:ouch-org/ouch" = { version = "latest", lazy = true, lazy_bins = ["ouch"] }
 ast-grep = "latest"
 atuin = "latest"
 bat = "latest"
 bun = "latest"
-carapace = "latest"
 cargo-binstall = { version = "latest", lazy = true }
 ccache = "latest"
 chezmoi = "latest"
-claude = "latest"
 cmake = { version = "latest", lazy = true }
 codex = { version = "latest", lazy = true }
 croc = { version = "latest", lazy = true }
@@ -98,7 +117,6 @@ fastfetch = { version = "latest", lazy = true }
 fd = "latest"
 fzf = "latest"
 gh = "latest"
-"github:can1357/oh-my-pi" = { version = "latest", lazy = true, lazy_bins = ["omp"] }
 go = { version = "latest", lazy = true }
 hyperfine = { version = "latest", lazy = true }
 jq = "latest"
@@ -107,19 +125,12 @@ lazygit = { version = "latest", lazy = true }
 neovim = "latest"
 ninja = "latest"
 node = "latest"
-"npm:context-mode" = "latest"
 opencode = { version = "latest", lazy = true }
-pitchfork = { version = "latest", lazy = true }
 prek = "latest"
 ripgrep = "latest"
-# Registry shorthand resolves to the same github:rtk-ai/rtk. Eager: a Claude
-# Code hook rewrites every Bash call through it.
-rtk = "latest"
-rust = { version = "latest", lazy = true }
 starship = "latest"
 television = "latest"
 tmux = { version = "latest", lazy = true }
-topgrade = { version = "latest", lazy = true }
 tree-sitter = "latest"
 uv = { version = "latest", lazy = true }
 # Pinned: v2.9.0 shipped with no assets (its release run was cancelled), so
@@ -127,18 +138,28 @@ uv = { version = "latest", lazy = true }
 # https://github.com/watchexec/watchexec/issues/1209 (Arch and Homebrew build
 # from source, so their watchexec is unaffected.)
 watchexec = { version = "2.8", lazy = true }
-witr = { version = "latest", lazy = true }
 worktrunk = "latest"
 yazi = { version = "latest", lazy = true }
 zellij = { version = "latest", lazy = true }
 zoxide = "latest"
+{{- end }}
+{{- if not $omarchy }}
+{{- if not $darwin }}
+# Omarchy's own repo and Homebrew (a cask) package claude; elsewhere it's mise's.
+claude = "latest"
+{{- end }}
+# Only Omarchy's own repo packages oh-my-pi; Homebrew has no formula for it.
+"github:can1357/oh-my-pi" = { version = "latest", lazy = true, lazy_bins = ["omp"] }
+{{- end }}
 
 {{ if ne .chezmoi.os "windows" -}}
+{{- if not (or $arch $darwin) }}
 # Eager: $env.CARAPACE_BRIDGES spawns fish for completions on every Tab.
 "aqua:fish-shell/fish-shell" = "latest"
-# Not the `herdr` registry shorthand -- that resolves to herdrdev/herdr, a
-# different project.
-"github:ogulcancelik/herdr" = { version = "latest", lazy = true, lazy_bins = ["herdr"] }
+{{- end }}
+{{- if not (or $omarchy $darwin) }}
+herdr = { version = "latest", lazy = true }
+{{- end }}
 {{- end }}
 
 [tasks.bootstrap]
@@ -162,8 +183,9 @@ run = "topgrade --yes --no-ask-retry"
 
 {{- if or $arch $deb $darwin }}
 
-# System packages (OS/build packages + GUI apps), applied by
-# `mise bootstrap packages apply --yes` in run_onchange_after_install_mise_toolchain.
+# System packages (OS/build packages, GUI apps, and on Arch and macOS the CLI
+# tools too), applied by `mise bootstrap packages apply --yes` in
+# run_onchange_after_install_mise_toolchain.
 # AUR packages can't live here (mise has no AUR backend) — they stay in
 # run_onchange_after_setup_aur_packages. Windows (winget/scoop) is likewise
 # script-driven. Entries are template-gated per OS family rather than relying on
@@ -202,6 +224,56 @@ run = "topgrade --yes --no-ask-retry"
 # Omarchy owns the display manager, lock screen, logout menu and screenshots.
 # Installing gdm here also re-enabled it over sddm on every apply.
 {{ end -}}
+# CLI tools that [tools] holds back on Arch, where the distro ships them
+# current. github-cli lands before `mise install` runs, which is what
+# credential_command needs.
+"pacman:ast-grep" = "latest"
+"pacman:atuin" = "latest"
+"pacman:bat" = "latest"
+"pacman:bun" = "latest"
+"pacman:cargo-binstall" = "latest"
+"pacman:ccache" = "latest"
+"pacman:chezmoi" = "latest"
+"pacman:cmake" = "latest"
+"pacman:croc" = "latest"
+"pacman:difftastic" = "latest"
+"pacman:eza" = "latest"
+"pacman:fastfetch" = "latest"
+"pacman:fd" = "latest"
+"pacman:fish" = "latest"
+"pacman:fzf" = "latest"
+"pacman:git-delta" = "latest"
+"pacman:github-cli" = "latest"
+"pacman:go" = "latest"
+"pacman:hyperfine" = "latest"
+"pacman:jq" = "latest"
+"pacman:jujutsu" = "latest"
+"pacman:lazygit" = "latest"
+"pacman:neovim" = "latest"
+"pacman:ninja" = "latest"
+"pacman:nodejs" = "latest"
+"pacman:npm" = "latest"
+"pacman:openai-codex" = "latest"
+"pacman:opencode" = "latest"
+"pacman:ouch" = "latest"
+"pacman:prek" = "latest"
+"pacman:ripgrep" = "latest"
+"pacman:starship" = "latest"
+"pacman:television" = "latest"
+"pacman:tmux" = "latest"
+"pacman:tree-sitter-cli" = "latest"
+"pacman:uv" = "latest"
+"pacman:watchexec" = "latest"
+"pacman:worktrunk" = "latest"
+"pacman:yazi" = "latest"
+"pacman:zellij" = "latest"
+"pacman:zoxide" = "latest"
+{{ if $omarchy -}}
+# Only Omarchy's own repo has these, so [tools] holds them back there alone.
+"pacman:claude-code" = "latest"
+"pacman:herdr" = "latest"
+"pacman:oh-my-pi" = "latest"
+{{ end -}}
 {{ end -}}
 {{ if $deb -}}
 "apt:build-essential" = "latest"
@@ -228,8 +300,53 @@ run = "topgrade --yes --no-ask-retry"
 "brew:socat" = "latest"
 "brew:tree" = "latest"
 "brew:wget" = "latest"
+# CLI tools that [tools] holds back on macOS, as on Arch. Formula names differ
+# from mise's in places: delta is git-delta, jujutsu is jj, and the tree-sitter
+# formula is the library (the CLI is tree-sitter-cli).
+"brew:ast-grep" = "latest"
+"brew:atuin" = "latest"
+"brew:bat" = "latest"
+"brew:bun" = "latest"
+"brew:cargo-binstall" = "latest"
+"brew:ccache" = "latest"
+"brew:chezmoi" = "latest"
+"brew:cmake" = "latest"
+"brew:croc" = "latest"
+"brew:difftastic" = "latest"
+"brew:eza" = "latest"
+"brew:fastfetch" = "latest"
+"brew:fd" = "latest"
+"brew:fish" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:git-delta" = "latest"
+"brew:go" = "latest"
+"brew:herdr" = "latest"
+"brew:hyperfine" = "latest"
+"brew:jj" = "latest"
+"brew:jq" = "latest"
+"brew:lazygit" = "latest"
+"brew:neovim" = "latest"
+"brew:ninja" = "latest"
+"brew:node" = "latest"
+"brew:opencode" = "latest"
+"brew:ouch" = "latest"
+"brew:prek" = "latest"
+"brew:ripgrep" = "latest"
+"brew:starship" = "latest"
+"brew:television" = "latest"
+"brew:tmux" = "latest"
+"brew:tree-sitter-cli" = "latest"
+"brew:uv" = "latest"
+"brew:watchexec" = "latest"
+"brew:worktrunk" = "latest"
+"brew:yazi" = "latest"
+"brew:zellij" = "latest"
+"brew:zoxide" = "latest"
 "brew-cask:1password" = "latest"
 "brew-cask:1password-cli" = "latest"
+"brew-cask:claude-code" = "latest"
+"brew-cask:codex" = "latest"
 "brew-cask:ghostty" = "latest"
 "brew-cask:zen-browser" = "latest"
 {{ end -}}

@@ -1,21 +1,31 @@
 {{- /*
-  bun is mise-managed, so its path MUST NOT be resolved with `lookPath`: that
-  resolves against the chezmoi process's PATH at render time, and the file phase
-  runs BEFORE run_after_install_mise_toolchain.sh installs bun. On a fresh
-  machine lookPath returned "", so the statusLine command below was written as
-  `exec ""` and stayed broken until a second apply -- which also made the
-  settings.json byte-equality test fail in the full test tier.
+  bun's path MUST NOT be resolved with `lookPath`: that resolves against the
+  chezmoi process's PATH at render time, and the file phase runs BEFORE
+  run_after_install_mise_toolchain.sh installs bun. On a fresh machine lookPath
+  returned "", so the statusLine command below was written as `exec ""` and
+  stayed broken until a second apply -- which also made the settings.json
+  byte-equality test fail in the full test tier.
 
-  Point at the mise SHIM instead: a fixed path that exists independently of what
-  is installed yet, with mise resolving the real binary at runtime. Same reason
-  ghostty's `command` and the Windows Terminal Nushell profile use shims.
+  On Arch bun is a pacman package, so the bare name resolves at runtime from
+  /usr/bin, which every launch context has. On macOS it is a Homebrew formula,
+  whose prefix is NOT on a GUI launcher's PATH (path_helper omits it), so it
+  gets the fixed Homebrew path: /opt/homebrew on Apple silicon, /usr/local on
+  Intel. Elsewhere it is mise-managed and mise's dirs are not on PATH when
+  Claude Code starts from a GUI launcher, so point at the mise SHIM: a fixed
+  path that exists independently of what is installed yet, with mise resolving
+  the real binary at runtime. Same reason ghostty's `command` and the Windows
+  Terminal Nushell profile use shims.
 
   Forward slashes throughout: the value is embedded in a `bash -c` string, and
   .chezmoi.homeDir is backslashed on Windows.
 */ -}}
 {{- $home := .chezmoi.homeDir | replace "\\" "/" -}}
 {{- $bun := printf "%s/.local/share/mise/shims/bun" $home -}}
-{{- if eq .chezmoi.os "windows" -}}
+{{- if eq (includeTemplate "is-arch-family" .) "true" -}}
+{{-   $bun = "bun" -}}
+{{- else if eq .chezmoi.os "darwin" -}}
+{{-   $bun = ternary "/opt/homebrew/bin/bun" "/usr/local/bin/bun" (eq .chezmoi.arch "arm64") -}}
+{{- else if eq .chezmoi.os "windows" -}}
 {{-   $bun = printf "%s/AppData/Local/mise/shims/bun.exe" $home -}}
 {{- end -}}
 {

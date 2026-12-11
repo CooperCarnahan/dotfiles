@@ -20,6 +20,12 @@
 set -euo pipefail
 
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+{{- if $darwin }}
+# Homebrew's prefix is not in path_helper's list, and on macOS
+# [bootstrap.packages] puts most CLI tools there -- gh included, which the
+# credential check below needs.
+export PATH="{{ ternary "/opt/homebrew" "/usr/local" (eq .chezmoi.arch "arm64") }}/bin:$PATH"
+{{- end }}
 
 echo "--- Checking for mise installation ---"
 if ! command -v mise >/dev/null 2>&1; then

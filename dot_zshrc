@@ -22,6 +22,9 @@ fi
 # system binaries keep precedence over the mise shims.
 typeset -U path PATH
 path+=("$HOME/.local/share/mise/shims" "$HOME/.local/bin")
+# Homebrew (most CLI tools on macOS, atuin below included), prepended as
+# `brew shellenv` does. Intel's /usr/local/bin is already in path_helper's list.
+[[ -d /opt/homebrew/bin ]] && path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
 
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
