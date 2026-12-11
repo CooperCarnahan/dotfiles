@@ -20,6 +20,12 @@
 set -euo pipefail
 
 export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+{{- if $darwin }}
+# Homebrew's prefix is not in path_helper's list, and on macOS
+# [bootstrap.packages] puts most CLI tools there -- gh included, which the
+# credential check below needs.
+export PATH="{{ ternary "/opt/homebrew" "/usr/local" (eq .chezmoi.arch "arm64") }}/bin:$PATH"
+{{- end }}
 
 echo "--- Checking for mise installation ---"
 if ! command -v mise >/dev/null 2>&1; then
@@ -49,9 +55,10 @@ echo "--- mise toolchain installed ---"
 echo "--- Checking GitHub API auth ---"
 # mise gets its GitHub token by running `gh auth token` (credential_command in
 # [settings.github]). With no token it silently drops to 60 anonymous API
-# req/hr and says so only under -v. Harmless for the run above -- mise.lock
-# pins direct URLs and checksums, so nothing here touches the API -- but it
-# bites the first tool that has to resolve live.
+# req/hr and says so only under -v. Harmless for the run above -- mise
+# resolves releases through its mise-versions.jdx.dev mirror, so a fresh-box
+# install works with the API unreachable -- but it bites anything that falls
+# back to api.github.com directly.
 #
 # Probe gh rather than `mise token github`: mise strips its own shims dir from
 # the credential helper's PATH (the one thing preventing infinite recursion,

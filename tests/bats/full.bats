@@ -12,11 +12,13 @@ load helpers/common
 @test "mise toolchain materialized" {
     run mise ls --installed
     [ "$status" -eq 0 ]
-    [[ "$output" == *nushell* ]]
-    [[ "$output" == *uv* ]]
-    [[ "$output" == *node* ]]
+    # Only tools mise manages on every distro: on Arch, nushell, uv and node
+    # are pacman packages, so `command -v` is the cross-distro check for those.
+    [[ "$output" == *carapace* ]]
+    [[ "$output" == *rtk* ]]
     command -v nu
     command -v uv
+    command -v node
 }
 
 @test "sample pacman package installed (arch only)" {

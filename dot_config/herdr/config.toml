@@ -129,13 +129,6 @@ toggle_sidebar = "prefix+s"
 # command = "lazygit"
 
 [[keys.command]]
-key = ["prefix+t", "alt+t"]
-type = "popup"
-command = "tuxedo"
-width = "80%"
-height = "80%"
-
-[[keys.command]]
 key = ["prefix+shift+g", "alt+g"]
 type = "popup"
 command = "lazygit"
@@ -146,8 +139,8 @@ height = "80%"
 key = ["prefix+f", "alt+f"]
 type = "popup"
 # Bare `nu`, not `$SHELL`: popup commands look to be exec'd directly rather
-# than through a shell (`tuxedo` and `lazygit` above are bare binaries), so
-# `$SHELL` would not expand. Same PATH assumption as those two.
+# than through a shell (`lazygit` above is a bare binary), so `$SHELL` would
+# not expand. Same PATH assumption as that one.
 command = "nu"
 description = "open scratch terminal"
 width = "80%"

@@ -24,7 +24,9 @@ repos:
         # The Claude desired object is also templated before it becomes JSON.
         exclude: '(\.tmpl$|^\.chezmoitemplates/claude-settings\.json$|(^|/)modify_[^/]+\.json$)'
       - id: check-toml
-        exclude: '\.tmpl$'
+        # Same as check-json: modify_ sources keep the .toml suffix but are
+        # Go-template code.
+        exclude: '(\.tmpl$|(^|/)modify_[^/]+\.toml$)'
       - id: check-merge-conflict
       - id: check-added-large-files
         args: [--maxkb=512]
@@ -33,7 +35,9 @@ repos:
     rev: v0.9.3
     hooks:
       - id: taplo-format
+        exclude: '(^|/)modify_[^/]+\.toml$'
       - id: taplo-lint
+        exclude: '(^|/)modify_[^/]+\.toml$'
         # Overrides the hook's default `--default-schema-catalogs`. taplo 0.9.3
         # only accepts a Schema Store catalog whose `$schema` is exactly
         # `https://json.schemastore.org/schema-catalog.json`; the store now
