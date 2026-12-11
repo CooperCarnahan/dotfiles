@@ -26,6 +26,13 @@ tests/**
 
 .config/nvim/lazy-lock.json
 
+# Per-machine only. With every tool on `latest`, a committed lock only ever
+# lagged: each apply restored it, and the stale copy silently pinned `latest`
+# back to old versions. Fresh boxes no longer need it -- mise resolves releases
+# via mise-versions.jdx.dev. If one exists here (`mise lock --global`), mise up
+# keeps it current on its own.
+.config/mise/mise.lock
+
 # Per-machine private git profile (work credentials, internal URLs).
 # Loaded via [include] from .gitconfig. Maintained out-of-band; never tracked.
 .config/git/work

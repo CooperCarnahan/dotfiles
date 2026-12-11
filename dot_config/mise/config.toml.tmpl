@@ -19,12 +19,6 @@ experimental = true
 # project config cannot opt us into replacing the mise binary.
 auto_update = true
 
-# Platforms written into mise.lock, which bootstrap installs from: a fresh box
-# has no gh and no credential helper yet, so resolving `latest` for every tool
-# anonymously blows the 60/hr API limit. Current platform is always included;
-# a platform missing from the lock degrades to a live API call, not an error.
-lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"]
-
 # gh keeps its token in the system keyring, so hosts.yml carries no
 # oauth_token — and mise's gh_cli_tokens path parses that file directly rather
 # than shelling out, so it finds nothing and falls back to an anonymous 60/hr.
@@ -43,7 +37,7 @@ lockfile_platforms = ["linux-x64", "linux-arm64", "macos-arm64", "windows-x64"]
 # Cost of the guard: in contexts with no mise activation (cron, `ssh host
 # 'cmd'`, GUI launchers), shims are the only gh on PATH, so stripping them
 # leaves none and the token resolves to (none). That degrades to the anonymous
-# limit, never an error — and bootstrap stays off the API via mise.lock.
+# limit, never an error.
 [settings.github]
 credential_command = "gh auth token"
 
@@ -168,14 +162,11 @@ run = "chezmoi apply"
 [tasks.update]
 description = "Update dotfiles, system packages, and tools with Topgrade"
 confirm = "Run the full Topgrade update? This can take a while."
-# Topgrade applies chezmoi first, which restores the committed lockfile, then
-# upgrades tools -- leaving the lock current for this platform only. Refresh
-# the rest and push it back to the source dir, or the next apply reverts it.
-run = ["topgrade", "mise lock --global", "chezmoi re-add ~/.config/mise/mise.lock"]
+run = "topgrade"
 
 [tasks.update-unattended]
 description = "Update everything non-interactively with Topgrade"
-run = ["topgrade --yes --no-ask-retry", "mise lock --global", "chezmoi re-add ~/.config/mise/mise.lock"]
+run = "topgrade --yes --no-ask-retry"
 
 {{- if or $arch $deb $darwin }}
 
