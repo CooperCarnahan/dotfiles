@@ -2,10 +2,16 @@
   "$schema": "https://opencode.ai/config.json",
   "autoupdate": true,
   "mcp": {
+    // v2 needs the `server` subcommand (bare `context-mode` exits 1). Kept on
+    // PATH on purpose: `context-mode setup` writes absolute node and server.mjs
+    // paths here instead, and a mise upgrade deletes those version dirs.
     "context-mode": {
       "type": "local",
       "command": [
-        "context-mode"
+        "context-mode",
+        "server",
+        "--agent",
+        "opencode"
       ]
     },
     "fff": {
@@ -56,7 +62,11 @@
     "opencode-gemini-auth@latest",
 {{- end }}
     "./plugins/rtk.ts",
-    "superpowers@git+https://github.com/obra/superpowers.git",
+    "superpowers@git+https://github.com/obra/superpowers.git"
+  ],
+  // context-mode v2's native form, as `opencode plugin add context-mode` writes
+  // it. A bare "context-mode" under the deprecated `plugin` key is its v1 entry.
+  "plugins": [
     "context-mode"
   ],
   "permission": {
