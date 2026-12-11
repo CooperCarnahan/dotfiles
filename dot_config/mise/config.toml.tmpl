@@ -45,7 +45,7 @@ credential_command = "gh auth token"
 # nushell (via its pre_prompt hook) and the bash rescue shell alike.
 #
 # Scope limit: these arrive with mise's activation hook, so they reach nushell
-# and anything launched from it (television cables, herdr panes, tuxedo), but
+# and anything launched from it (television cables, herdr panes), but
 # NOT contexts with no activation — `ssh host 'cmd'`, cron, GUI launchers.
 #
 # Nushell-specific settings and PATH stay in env.nu; see the note there.
@@ -62,12 +62,6 @@ CLIPBOARD_NOGUI = "1"
 FZF_DEFAULT_COMMAND = "rg --files"
 FZF_DEFAULT_OPTS = "-m --height 50% --border"
 
-# tuxedo (todo.txt). Read by tuxedo itself and by cable/tuxedo.toml, which
-# shells out to `tuxedo ls --json`.
-TODO_DIR = '{{ .chezmoi.homeDir }}/Documents/todo'
-TODO_FILE = '{{ .chezmoi.homeDir }}/Documents/todo/todo.txt'
-DONE_FILE = '{{ .chezmoi.homeDir }}/Documents/todo/done.txt'
-
 # lazy = true installs on first invocation instead of during `mise install`,
 # which is what keeps bootstrap off the GitHub API. Eager is reserved for
 # runtimes other things exec (bun, node), the shell-startup inits in env.nu,
@@ -77,8 +71,6 @@ DONE_FILE = '{{ .chezmoi.homeDir }}/Documents/todo/done.txt'
 # it unpacks it.
 [tools]
 "github:dlvhdr/gh-dash" = { version = "latest", exe = "gh-dash", lazy = true, lazy_bins = ["gh-dash"] }
-# Television cables shell out to this.
-"github:webstonehq/tuxedo" = "latest"
 {{- if not (or $arch $darwin) }}
 # nushell only where no system package exists (Debian, Windows). Elsewhere it
 # is a pacman:/brew: entry in [bootstrap.packages] instead: the shim is a
