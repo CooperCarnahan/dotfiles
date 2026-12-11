@@ -79,8 +79,8 @@ DONE_FILE = '{{ .chezmoi.homeDir }}/Documents/todo/done.txt'
 # runtimes other things exec (bun, node), the shell-startup inits in env.nu,
 # television cables, git's pager/hooks, and anything Claude Code spawns with a
 # trimmed PATH. Backends outside the registry need lazy_bins: the shim has to
-# exist before the tool does, and mise cannot know `beads` ships `bd` until it
-# unpacks it.
+# exist before the tool does, and mise cannot know `oh-my-pi` ships `omp` until
+# it unpacks it.
 [tools]
 "github:dlvhdr/gh-dash" = { version = "latest", exe = "gh-dash", lazy = true, lazy_bins = ["gh-dash"] }
 # Television cables shell out to this.
@@ -93,7 +93,6 @@ DONE_FILE = '{{ .chezmoi.homeDir }}/Documents/todo/done.txt'
 # ~/.nu-handoff runs before any `mise activate` could shorten that path.
 "aqua:nushell/nushell" = "latest"
 {{- end }}
-"aqua:gastownhall/beads" = { version = "latest", lazy = true, lazy_bins = ["bd"] }
 "aqua:ouch-org/ouch" = { version = "latest", lazy = true, lazy_bins = ["ouch"] }
 atuin = "latest"
 bat = "latest"
