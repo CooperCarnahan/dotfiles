@@ -70,7 +70,6 @@ FZF_DEFAULT_OPTS = "-m --height 50% --border"
 # exist before the tool does, and mise cannot know `oh-my-pi` ships `omp` until
 # it unpacks it.
 [tools]
-"github:dlvhdr/gh-dash" = { version = "latest", exe = "gh-dash", lazy = true, lazy_bins = ["gh-dash"] }
 {{- if not (or $arch $darwin) }}
 # nushell only where no system package exists (Debian, Windows). Elsewhere it
 # is a pacman:/brew: entry in [bootstrap.packages] instead: the shim is a
@@ -80,6 +79,7 @@ FZF_DEFAULT_OPTS = "-m --height 50% --border"
 "aqua:nushell/nushell" = "latest"
 {{- end }}
 "aqua:ouch-org/ouch" = { version = "latest", lazy = true, lazy_bins = ["ouch"] }
+ast-grep = "latest"
 atuin = "latest"
 bat = "latest"
 bun = "latest"
@@ -98,7 +98,6 @@ fastfetch = { version = "latest", lazy = true }
 fd = "latest"
 fzf = "latest"
 gh = "latest"
-"github:agavra/tuicr" = { version = "latest", lazy = true, lazy_bins = ["tuicr"] }
 "github:can1357/oh-my-pi" = { version = "latest", lazy = true, lazy_bins = ["omp"] }
 go = { version = "latest", lazy = true }
 hyperfine = { version = "latest", lazy = true }
@@ -108,8 +107,6 @@ lazygit = { version = "latest", lazy = true }
 neovim = "latest"
 ninja = "latest"
 node = "latest"
-"npm:@agentclientprotocol/claude-agent-acp" = "latest"
-"npm:@colbymchenry/codegraph" = "latest"
 "npm:context-mode" = "latest"
 opencode = { version = "latest", lazy = true }
 pitchfork = { version = "latest", lazy = true }
@@ -139,7 +136,6 @@ zoxide = "latest"
 {{ if ne .chezmoi.os "windows" -}}
 # Eager: $env.CARAPACE_BRIDGES spawns fish for completions on every Tab.
 "aqua:fish-shell/fish-shell" = "latest"
-"github:agent-of-empires/agent-of-empires" = { version = "latest", exe = "aoe-linux-amd64", rename_exe = "aoe", lazy = true, lazy_bins = ["aoe"] }
 # Not the `herdr` registry shorthand -- that resolves to herdrdev/herdr, a
 # different project.
 "github:ogulcancelik/herdr" = { version = "latest", lazy = true, lazy_bins = ["herdr"] }
