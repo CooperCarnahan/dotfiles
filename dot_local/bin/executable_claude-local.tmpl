@@ -11,6 +11,8 @@ if [[ "${1:-}" == "--laptop" ]]; then
 fi
 token=none
 [[ -n "$keyfile" ]] && token=$(<"${keyfile/#\~/$HOME}")
+# Drop any Claude account auth inherited from a parent Claude session; it would win over the token.
+unset CLAUDE_CODE_OAUTH_TOKEN CLAUDE_CODE_SDK_HAS_HOST_AUTH_REFRESH CLAUDE_CODE_ENTRYPOINT CLAUDECODE
 export ANTHROPIC_BASE_URL="$url" ANTHROPIC_AUTH_TOKEN="$token" ANTHROPIC_API_KEY=""
 export ANTHROPIC_MODEL="$model" ANTHROPIC_DEFAULT_OPUS_MODEL="$model" \
        ANTHROPIC_DEFAULT_SONNET_MODEL="$model" ANTHROPIC_DEFAULT_HAIKU_MODEL="$model" \
