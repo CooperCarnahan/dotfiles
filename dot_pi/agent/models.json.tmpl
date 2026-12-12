@@ -1,0 +1,9 @@
+{{- /* Self-hosted Qwen4 providers for pi. Endpoints come from .chezmoidata/llm.toml. */ -}}
+{{- $providers := dict -}}
+{{- range $id, $p := dict "homelab" .llm.homelab "laptop" .llm.laptop -}}
+{{-   $key := "none" -}}
+{{-   if $p.keyFile }}{{ $key = printf "!cat %s" $p.keyFile }}{{ end -}}
+{{-   $model := dict "id" $p.model "name" (printf "%s %s" $p.name $p.model) "reasoning" false "input" (list "text") "contextWindow" $p.contextWindow "maxTokens" $p.maxTokens -}}
+{{-   $_ := set $providers $id (dict "baseUrl" (printf "%s/v1" $p.url) "api" "openai-completions" "apiKey" $key "models" (list $model)) -}}
+{{- end -}}
+{{- dict "$schema" "https://pi.dev/schemas/models.schema.json" "providers" $providers | toPrettyJson }}

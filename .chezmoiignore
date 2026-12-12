@@ -101,6 +101,8 @@ tests/**
 .zshrc
 .nu-handoff
 .tmux.conf
+.config/Code
+.local/bin/claude-local
 !.git*
 {{ else }}
 AppData/

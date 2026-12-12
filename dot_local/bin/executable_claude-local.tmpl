@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Run Claude Code against a self-hosted Qwen4 over Lemonade's Anthropic API (/v1/messages).
+#   claude-local            -> homelab endpoint
+#   claude-local --laptop   -> this laptop's Lemonade
+# Any other arguments go to `claude`. Endpoints come from chezmoi .chezmoidata/llm.toml.
+set -euo pipefail
+url={{ .llm.homelab.url | quote }}; model={{ .llm.homelab.model | quote }}; keyfile={{ .llm.homelab.keyFile | quote }}
+if [[ "${1:-}" == "--laptop" ]]; then
+  shift
+  url={{ .llm.laptop.url | quote }}; model={{ .llm.laptop.model | quote }}; keyfile=""
+fi
+token=none
+[[ -n "$keyfile" ]] && token=$(<"${keyfile/#\~/$HOME}")
+export ANTHROPIC_BASE_URL="$url" ANTHROPIC_AUTH_TOKEN="$token" ANTHROPIC_API_KEY=""
+export ANTHROPIC_MODEL="$model" ANTHROPIC_DEFAULT_OPUS_MODEL="$model" \
+       ANTHROPIC_DEFAULT_SONNET_MODEL="$model" ANTHROPIC_DEFAULT_HAIKU_MODEL="$model" \
+       ANTHROPIC_SMALL_FAST_MODEL="$model" CLAUDE_CODE_SUBAGENT_MODEL="$model"
+export CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 API_TIMEOUT_MS=600000
+exec claude "$@"

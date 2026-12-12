@@ -1,0 +1,25 @@
+# Self-hosted LLM endpoints for coding agents (opencode, pi, Claude Code, VS Code Copilot).
+# Change a value here and `chezmoi apply` re-points every client at once.
+#
+# homelab: the Lemonade server on the tailnet (OpenAI /v1 + Anthropic /v1/messages).
+#   keyFile = "" means no API key. For the router lane, set url to
+#   "http://10.69.20.250:8080" and keyFile to a file holding the client key
+#   (keep that file out of this repo).
+# laptop: this machine's own Lemonade (user service lemond). Qwen4-35B-A3B-Loom
+#   does not fit here (2026-12-11): it needs a >=44 GiB pool and left ~250 MB free
+#   RAM, then loom-serve crashed. Qwen3.6 runs at ~52 tok/s with ~20 GB to spare.
+[llm.homelab]
+name = "Homelab"
+url = "http://lemonade:8080"
+keyFile = ""
+model = "Qwen4-35B-A3B"
+contextWindow = 131072
+maxTokens = 32768
+
+[llm.laptop]
+name = "Laptop"
+url = "http://127.0.0.1:13305"
+keyFile = ""
+model = "Qwen3.6-35B-A3B-MTP-GGUF"
+contextWindow = 131072
+maxTokens = 32768

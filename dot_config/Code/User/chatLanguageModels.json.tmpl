@@ -1,0 +1,9 @@
+{{- /* VS Code Copilot Chat BYOK "Custom Endpoint" models. Endpoints come from .chezmoidata/llm.toml. */ -}}
+{{- $out := list -}}
+{{- range $id, $p := dict "homelab" .llm.homelab "laptop" .llm.laptop -}}
+{{-   $key := "none" -}}
+{{-   if $p.keyFile }}{{ $key = printf "${input:%sApiKey}" $id }}{{ end -}}
+{{-   $model := dict "id" $p.model "name" (printf "%s %s" $p.name $p.model) "url" (printf "%s/v1/chat/completions" $p.url) "toolCalling" true "vision" false "maxInputTokens" (sub $p.contextWindow $p.maxTokens) "maxOutputTokens" $p.maxTokens -}}
+{{-   $out = append $out (dict "name" (printf "%s Lemonade" $p.name) "vendor" "customendpoint" "apiType" "chat-completions" "apiKey" $key "models" (list $model)) -}}
+{{- end -}}
+{{- $out | toPrettyJson }}

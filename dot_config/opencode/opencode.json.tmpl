@@ -40,6 +40,27 @@
       "enabled": true
     },
   },
+  // Self-hosted Qwen4. Endpoints come from .chezmoidata/llm.toml.
+  "provider": {
+{{- range $id, $p := dict "homelab" .llm.homelab "laptop" .llm.laptop }}
+    "{{ $id }}": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "{{ $p.name }} (Lemonade)",
+      "options": {
+        "baseURL": "{{ $p.url }}/v1",
+        "apiKey": "{{ if $p.keyFile }}{file:{{ $p.keyFile }}}{{ else }}none{{ end }}",
+        "timeout": 600000
+      },
+      "models": {
+        "{{ $p.model }}": {
+          "name": "{{ $p.model }}",
+          "tool_call": true,
+          "limit": { "context": {{ $p.contextWindow }}, "output": {{ $p.maxTokens }} }
+        }
+      }
+    },
+{{- end }}
+  },
   "agent": {
 {{- if .work }}
     "explore": {
