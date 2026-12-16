@@ -95,7 +95,7 @@
             "keys": "ctrl+shift+f"
         },
         {
-            "id": "User.moveFocus.87C324ED",
+            "id": null,
             "keys": "alt+l"
         },
         {
@@ -107,11 +107,11 @@
             "keys": "alt+shift+k"
         },
         {
-            "id": "Terminal.ClosePane",
+            "id": null,
             "keys": "alt+x"
         },
         {
-            "id": "Terminal.OpenNewTab",
+            "id": null,
             "keys": "alt+c"
         },
         {
@@ -119,19 +119,35 @@
             "keys": "ctrl+shift+t"
         },
         {
-            "id": "User.moveFocus.F747588A",
+            "id": null,
+            "keys": "alt+up"
+        },
+        {
+            "id": null,
+            "keys": "alt+down"
+        },
+        {
+            "id": null,
+            "keys": "alt+left"
+        },
+        {
+            "id": null,
+            "keys": "alt+right"
+        },
+        {
+            "id": null,
             "keys": "alt+j"
         },
         {
-            "id": "User.moveFocus.2A0DA8E0",
+            "id": null,
             "keys": "alt+h"
         },
         {
-            "id": "User.moveFocus.6CD791B",
+            "id": null,
             "keys": "alt+k"
         },
         {
-            "id": "User.splitPane.A6751878",
+            "id": null,
             "keys": "alt+p"
         },
         {
