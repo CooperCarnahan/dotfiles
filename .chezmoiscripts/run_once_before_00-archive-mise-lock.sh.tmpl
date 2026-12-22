@@ -1,0 +1,13 @@
+{{- if and (ne .chezmoi.os "windows") (eq .chezmoi.destDir .chezmoi.homeDir) -}}
+#!/bin/sh
+set -eu
+
+# Only migrate the former chezmoi target. Respect custom mise locations.
+[ -z "${MISE_GLOBAL_CONFIG_FILE:-}${MISE_CONFIG_DIR:-}${MISE_LOCKED:-}" ] || exit 0
+[ "${XDG_CONFIG_HOME:-$HOME/.config}" = "$HOME/.config" ] || exit 0
+lock="$HOME/.config/mise/mise.lock"
+backup="$lock.bak"
+[ -f "$lock" ] && [ ! -L "$lock" ] || exit 0
+[ ! -e "$backup" ] && [ ! -L "$backup" ] || exit 0
+mv -n "$lock" "$backup"
+{{ end -}}

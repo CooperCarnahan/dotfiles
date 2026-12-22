@@ -1,0 +1,11 @@
+{{- if and (eq .chezmoi.os "windows") (eq .chezmoi.destDir .chezmoi.homeDir) -}}
+$ErrorActionPreference = 'Stop'
+# Only migrate the former chezmoi target. Respect custom mise locations.
+if ($env:MISE_GLOBAL_CONFIG_FILE -or $env:MISE_CONFIG_DIR -or $env:MISE_LOCKED -or $env:XDG_CONFIG_HOME) { return }
+$lock = Join-Path $HOME '.config/mise/mise.lock'
+if (-not (Test-Path -LiteralPath $lock -PathType Leaf)) { return }
+if ((Get-Item -LiteralPath $lock -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) { return }
+$backup = "$lock.bak"
+if (Test-Path -LiteralPath $backup) { return }
+[IO.File]::Move($lock, $backup)
+{{ end -}}

@@ -306,6 +306,25 @@ repository and AUR packages participate in one full transaction rather than a pa
 `mise run bootstrap` remains a local converge command: packages, tools, then `chezmoi apply`
 without fetching or upgrading anything.
 
+### Global mise lockfile
+
+Leave `lockfile` unset. Fresh machines follow the tool manifest. A global
+lock can keep old download backends active and make upgrades verify artifacts
+for other platforms. Project lockfiles remain in effect.
+
+Before provisioning, a one-time script archives a regular
+`~/.config/mise/mise.lock` beside it as `mise.lock.bak`. It skips symlinks,
+existing backups, custom mise paths and sessions with `MISE_LOCKED` set.
+Keep the backup until you have compared `mise current` online and offline
+(`MISE_OFFLINE=1`) and checked `mise up --dry-run`. Already installed newer
+versions can become active immediately. Install any missing lazy tools with
+`mise install <tool>` while online.
+
+Strict `--locked` workflows may require a global lock. To opt out, set
+`MISE_LOCKED=1` for the migration. To roll back, close running mise jobs
+and rename the backup to `mise.lock` if that path is free. Running
+`mise lock --global` creates a new machine-local lock that mise will maintain.
+
 ## Layout
 
 | Path | Purpose |

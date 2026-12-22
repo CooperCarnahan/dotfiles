@@ -35,3 +35,5 @@ jobs:
       # ships on the runner image, so the Windows scripts are parsed as well).
       - name: Render every template for every platform
         run: tests/render/render_matrix.py
+      - name: Test the global mise lock archive
+        run: sh tests/mise/archive-lock.sh
